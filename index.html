@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mina Wael – Video Editor</title>
+<style>html,body{margin:0;padding:0;background:#080912;color:#ecebf6;font-family:system-ui,sans-serif}#boot{padding:40px;text-align:center;font-size:14px;opacity:.6}</style>
+</head>
+<body>
+<div id="boot">Loading…</div>
+<script>
+(function(){
+  var n=7, parts=[];
+  function next(i){
+    if(i>n){
+      var html=parts.join('').replace(/\n$/,'');
+      document.open(); document.write(html); document.close();
+      return;
+    }
+    fetch('p'+i+'.txt',{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('part '+i+' HTTP '+r.status);
+      return r.text();
+    }).then(function(t){ parts.push(t); next(i+1); })
+    .catch(function(e){ document.getElementById('boot').textContent='Load error: '+e.message; });
+  }
+  next(1);
+})();
+</script>
+</body>
+</html>
